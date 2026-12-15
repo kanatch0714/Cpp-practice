@@ -1,1 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>GitHub PagesでC++</title>
+</head>
+<body>
+  <h1>C++ × HTML/JS 合体テスト</h1>
+  <button onclick="runCpp()">C++で計算する！</button>
+  <p id="result">ここに結果が出ます</p>
 
+  <script src="calc.js"></script>
+  <script>
+    function runCpp() {
+      const ans = Module.ccall('add_numbers', 'number', ['number', 'number'], [15, 27]);
+      document.getElementById('result').textContent = "C++の計算結果：" + ans;
+    }
+  </script>
+</body>
+</html>
