@@ -21,12 +21,13 @@ jobs:
 
         #ここを編集
         #cp... ->使用する全ファイルを半角スペース区切りで入力.
-        #emcc... -> .cppのすべての関数をカンマ区切り, ダブルクォーテーション付きで入力.
+        #emcc... -> .cppのすべての関数(頭に_)をカンマ区切り, ダブルクォーテーション付きで入力.
+        #e.g. EXPORTED_FUNCTIONS='["_add", "_is_prime", ...]'
       - name: Compile C++ to WebAssembly
         run: |
           mkdir -p dist
           cp index.html style.css main.js dist/
-          emcc calc.cpp -o dist/calc.js -s EXPORTED_FUNCTIONS='["_add_numbers"]' -s EXPORTED_RUNTIME_METHODS='["ccall"]'
+          emcc calc.cpp -o dist/calc.js -s EXPORTED_FUNCTIONS='[ ]' -s EXPORTED_RUNTIME_METHODS='["ccall"]'
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
