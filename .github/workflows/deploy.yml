@@ -27,7 +27,8 @@ jobs:
         run: |
           mkdir -p dist
           cp index.html style.css main.js dist/
-          emcc calc.cpp -o dist/calc.js -s EXPORTED_FUNCTIONS='[ ]' -s EXPORTED_RUNTIME_METHODS='["ccall"]'
+          cp -r language/ dist/
+          emcc calc.cpp -o dist/calc.js -s EXPORTED_FUNCTIONS='["_analyze"]' -s EXPORTED_RUNTIME_METHODS='["ccall"]'
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
