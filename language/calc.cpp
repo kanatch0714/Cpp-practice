@@ -61,7 +61,13 @@ extern "C" {
             result_passage.push_back(result);
             key = result;
             weights.clear();
-            cout << dict;
+            for (const auto& [cur_char, inner_map] : dict) {
+                cout << cur_char << ": { ";
+                for (const auto& [next_char, count] : inner_map) {
+                    cout << next_char << ":" << count << " ";
+                }
+                cout << "}\n";
+            }
         }
     }
 }
