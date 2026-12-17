@@ -25,6 +25,7 @@ extern "C" {
 
         //生成
         static string result_passage = "";
+        result_passage.clear();
 
         //最初の一文字を決定
         random_device rd;
