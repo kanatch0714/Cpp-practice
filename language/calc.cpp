@@ -11,7 +11,8 @@ extern "C" {
     map<char, map<char, int>> dict = {};
 
     EMSCRIPTEN_KEEPALIVE
-    const string* analyze(const char* input) {
+    const char* analyze(const char* input) {
+        dict.clear();
         string passage(input);
         passage.push_back('#');
 
@@ -23,9 +24,11 @@ extern "C" {
         }
 
         //生成
-        string result_passage;
+        static string result_passage;
+
         //最初の一文字を決定
         random_device rd;
+        mt19937 gen(rd());
         std::uniform_int_distribution<int> dist(0, dict.size() - 1);
         int r = dist(gen);
         auto it = next(dict.begin(), r);
@@ -37,10 +40,10 @@ extern "C" {
         //50は暫定の文字数
         char key = first_key;
         
-        mt19937 gen(rd());
+        
         vector<int> weights(0);
 
-        for (int i = 0; i < 50; i++) {
+        while (true) {
             auto& val = dict[key];
             for (auto x : val) {
                 int x_val = x.second;
@@ -49,7 +52,9 @@ extern "C" {
             discrete_distribution<std::size_t> dist(weights.begin(), weights.end());
             int idx = dist(gen);
             char result = next(val.begin(), idx)->first;
-            if result 
+            if (result =='#') {
+                return result_passage;
+            }
             result_passage.push_back(result);
             key = result;
             weights.clear();
