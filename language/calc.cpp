@@ -63,13 +63,12 @@ extern "C" {
                     }
                     cout << "}\n";
                 return result_passage.c_str();
+                }
             }
             result_passage.push_back(result);
             key = result;
             weights.clear();
         }
-
-    
 
     }
 }
