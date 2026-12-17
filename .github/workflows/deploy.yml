@@ -25,10 +25,12 @@ jobs:
         #e.g. EXPORTED_FUNCTIONS='["_add", "_is_prime", ...]'
       - name: Compile C++ to WebAssembly
         run: |
-          mkdir -p dist
+          mkdir -p dist/language
           cp index.html style.css main.js dist/
-          cp -r language/ dist/
-          emcc calc.cpp -o dist/calc.js -s EXPORTED_FUNCTIONS='["_analyze"]' -s EXPORTED_RUNTIME_METHODS='["ccall"]'
+          cp language/index.html language/main.js dist/language/
+          emcc calc.cpp -o dist/calc.js -std=c++17 -s EXPORTED_RUNTIME_METHODS='["ccall"]'
+          emcc language/calc.cpp -o dist/language/calc.js -std=c++17 -s EXPORTED_FUNCTIONS='["_analyze"]' -s EXPORTED_RUNTIME_METHODS='["ccall"]'
+
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
