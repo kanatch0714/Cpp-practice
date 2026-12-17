@@ -53,7 +53,7 @@ extern "C" {
             int idx = dist(gen);
             char result = next(val.begin(), idx)->first;
             if (result =='#') {
-                return result_passage;
+                return result_passage.c_str();
             }
             result_passage.push_back(result);
             key = result;
