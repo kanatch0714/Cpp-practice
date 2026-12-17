@@ -60,7 +60,7 @@ extern "C" {
             result_passage.push_back(result);
             key = result;
             weights.clear();
-            cout << dict << endl;
+            cout << dict;
         }
     }
 }
