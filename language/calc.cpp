@@ -56,19 +56,20 @@ extern "C" {
             int idx = dist(gen);
             char result = next(val.begin(), idx)->first;
             if (result =='#') {
+                for (const auto& [cur_char, inner_map] : dict) {
+                    cout << cur_char << ": { ";
+                    for (const auto& [next_char, count] : inner_map) {
+                        cout << next_char << ":" << count << " ";
+                    }
+                    cout << "}\n";
                 return result_passage.c_str();
             }
             result_passage.push_back(result);
             key = result;
             weights.clear();
-            for (const auto& [cur_char, inner_map] : dict) {
-                cout << cur_char << ": { ";
-                for (const auto& [next_char, count] : inner_map) {
-                    cout << next_char << ":" << count << " ";
-                }
-                cout << "}\n";
-                
-            }
         }
+
+    
+
     }
 }
