@@ -67,6 +67,7 @@ extern "C" {
                     cout << next_char << ":" << count << " ";
                 }
                 cout << "}\n";
+                
             }
         }
     }
