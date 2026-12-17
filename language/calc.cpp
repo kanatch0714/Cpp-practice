@@ -8,6 +8,7 @@
 using namespace std;
 
 extern "C" {
+    //TODO: n階マルコフ連鎖を実装。(尺取法)
     map<char, map<char, int>> dict = {};
 
     EMSCRIPTEN_KEEPALIVE
@@ -59,6 +60,7 @@ extern "C" {
             result_passage.push_back(result);
             key = result;
             weights.clear();
+            cout << dict << endl;
         }
     }
 }
